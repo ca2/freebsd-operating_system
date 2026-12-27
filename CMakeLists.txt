@@ -22,6 +22,9 @@ add_subdirectory(operating_system-posix/nano_compress_command_line)
 add_subdirectory(operating_system-posix/nano_http_command_line)
 add_subdirectory(operating_system-posix/nano_http_libcurl)
 
+
+if(DESKTOP_AMBIENT)
+
 add_subdirectory(operating_system-posix/windowing_posix)
 #add_subdirectory(operating_system-posix/nano_graphics_cairo)
 #add_subdirectory(operating_system-posix/acme_windowing_gtk4)
@@ -110,6 +113,9 @@ endif()
 
 
 add_subdirectory(operating_system-posix/write_text_pango)
+
+endif()
+
 
 
 if(${WITH_AUDIO})

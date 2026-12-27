@@ -100,6 +100,12 @@ elseif(${KDE_DESKTOP})
         add_subdirectory(operating_system-freebsd/operating_ambient_kde5)
     endif()
     #add_subdirectory(operating_system-freebsd/desktop_environment_kde)
+elseif(${FREEBSD_BASELINE_BUILD})
+    add_subdirectory(operating_system-posix/nano_graphics_cairo)
+    add_subdirectory(operating_system-posix/acme_windowing_jammy_x11)
+    add_subdirectory(operating_system-posix/windowing_jammy_x11)
+    add_subdirectory(operating_system-posix/node_jammy_x11)
+    add_subdirectory(operating_system-freebsd/operating_ambient_jammy_x11)
 endif()
 
 
@@ -107,13 +113,17 @@ add_subdirectory(operating_system-posix/write_text_pango)
 
 
 if(${WITH_AUDIO})
-add_subdirectory(operating_system-posix/audio_alsa)
+if(${FREEBSD_BASELINE_BUILD})
+    add_subdirectory(operating_system-posix/audio_oss)
+else()
+    add_subdirectory(operating_system-posix/audio_alsa)
+endif()
 #add_subdirectory(operating_system-posix/input_xinput)
 #add_subdirectory(operating_system-freebsd/audio_mixer_alsa)
 endif()
 
 
-if(${WITH_MIDI})
+if(WITH_MIDI AND NOT FREEBSD_BASELINE_BUILD)
 add_subdirectory(operating_system-posix/music_midi_alsa)
 endif()
 
